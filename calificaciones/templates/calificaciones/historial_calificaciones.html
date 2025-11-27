@@ -1,0 +1,15 @@
+{% extends "citas/base.html" %}
+{% block content %}
+<h2>Historial de calificaciones</h2>
+<ul>
+  {% for c in calificaciones %}
+    <li>
+      <strong>{{ c.nombre }}</strong> — {{ c.calificacion }}/10 <br>
+      "{{ c.comentario }}" <br>
+      <small>Fecha: {{ c.fecha|date:"d/m/Y H:i" }}</small>
+    </li>
+  {% empty %}
+    <li>No hay calificaciones registradas.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

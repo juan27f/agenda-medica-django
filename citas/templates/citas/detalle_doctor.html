@@ -1,0 +1,14 @@
+{% extends "citas/base.html" %}
+{% block content %}
+<h2>{{ doctor.nombre }} ({{ doctor.especialidad }})</h2>
+<h3>Citas asignadas</h3>
+<ul>
+  {% for cita in citas %}
+    <li>
+      {{ cita.fecha }} - {{ cita.hora }} con {{ cita.paciente.nombre }}: {{ cita.motivo }}
+    </li>
+  {% empty %}
+    <li>No tiene citas registradas</li>
+  {% endfor %}
+</ul>
+{% endblock %}

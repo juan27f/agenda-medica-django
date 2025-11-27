@@ -1,0 +1,20 @@
+{% extends "citas/base.html" %}
+
+{% block content %}
+<h2>Listado de PQR </h2>
+
+<ul>
+  {% for p in pqrs %}
+    <li>
+      <strong>{{ p.nombre }}</strong> — {{ p.tipo }}  
+      <br>
+      "{{ p.mensaje }}"
+      <br>
+      <small>{{ p.fecha }}</small>
+    </li>
+  {% empty %}
+    <li>No hay PQR registradas.</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

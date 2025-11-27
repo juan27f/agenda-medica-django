@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Agenda Médica</title>
+  <link rel="stylesheet" href="{% static 'citas/styles.css' %}">
+</head>
+<body>
+
+  <header>
+    <h1>Agenda Médica 🩺</h1>
+    <nav>
+      <a href="{% url 'index' %}">Inicio</a>
+      <a href="{% url 'nueva_cita' %}">Agendar cita</a>
+      <a href="{% url 'historial_calificaciones' %}">Calificaciones</a>
+      <a href="{% url 'agregar_calificacion' %}">Califícanos</a>
+      <a href="{% url 'pqr_crear' %}">Crear PQR</a> 
+      <a href="{% url 'pqr_list' %}">Lista PQR</a> 
+    </nav>
+  </header>
+
+  <div class="main-container">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+</body>
+</html>
+

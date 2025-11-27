@@ -1,0 +1,14 @@
+{% extends "citas/base.html" %}
+{% block content %}
+<h2>Doctores disponibles</h2>
+<ul>
+  {% for doctor in doctores %}
+    <li>
+      <a href="{% url 'detalle_doctor' doctor.id %}">{{ doctor.nombre }}</a>
+      — {{ doctor.especialidad }}
+    </li>
+  {% empty %}
+    <li>No hay doctores registrados</li>
+  {% endfor %}
+</ul>
+{% endblock %}

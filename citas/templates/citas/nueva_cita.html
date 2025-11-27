@@ -1,0 +1,9 @@
+{% extends "citas/base.html" %}
+{% block content %}
+<h2>Agendar nueva cita</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Guardar cita</button>
+</form>
+{% endblock %}

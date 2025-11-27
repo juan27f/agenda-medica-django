@@ -1,0 +1,9 @@
+{% extends "citas/base.html" %}
+{% block content %}
+<h2>Califica tu experiencia</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Enviar calificación</button>
+</form>
+{% endblock %}
